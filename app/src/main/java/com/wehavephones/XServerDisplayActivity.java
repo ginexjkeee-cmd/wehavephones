@@ -708,7 +708,9 @@ import java.util.concurrent.Executors;
         String wineDebugChannels = preferences.getString("wine_debug_channels", SettingsFragment.DEFAULT_WINE_DEBUG_CHANNELS);
         // Build WINEDEBUG string now, but apply it after merging per-container env vars so
         // Settings always wins (the request was "enable via Settings page", not per-container).
-        String wineDebug = "-all";
+        String wineDebug = (wineInfo != null && wineInfo.isArm64EC())
+                ? "warn+seh,warn+unwind,warn+vulkan,+timestamp,+pid,+tid"
+                : "-all";
         if (enableWineDebug) {
             StringBuilder sb = new StringBuilder();
             if (wineDebugChannels != null && !wineDebugChannels.isEmpty()) {
@@ -776,7 +778,11 @@ import java.util.concurrent.Executors;
 
             // Apply Settings-controlled WINEDEBUG after merging env vars, but allow per-container/per-shortcut
             // overrides (Battle.net/WoW can be sensitive to debug output volume).
-            if (!envVars.has("WINEDEBUG")) envVars.put("WINEDEBUG", wineDebug);
+            if (wineInfo != null && wineInfo.isArm64EC()) {
+                envVars.put("WINEDEBUG", wineDebug);
+            } else if (!envVars.has("WINEDEBUG")) {
+                envVars.put("WINEDEBUG", wineDebug);
+            }
 
             boolean enableLogs = enableWineDebug;
             if (enableLogs) setupSessionLogging();
