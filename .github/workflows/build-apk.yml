@@ -21,6 +21,7 @@ on:
         required: false
         default: ""
   push:
+    branches: ["diagnose-wow-startup-20261207"]
     tags: ["v*"]
 
 permissions:
