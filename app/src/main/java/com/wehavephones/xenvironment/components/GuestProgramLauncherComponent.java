@@ -344,11 +344,9 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
             envVars.put("LD_PRELOAD", ldPreload);
             envVars.put("LD_LIBRARY_PATH", rootPath + "/usr/lib" + ":/system/lib64");
             envVars.put("PATH", wineBinPath + ":" + rootPath + "/usr/bin");
-            // Diagnostic experiment: use the bundled WowBox64 WoW64 backend by default.
-            // An explicit container/shortcut HODLL value still takes precedence.
-            if (!envVars.has("HODLL") || envVars.get("HODLL") == null || envVars.get("HODLL").isEmpty()) {
-                envVars.put("HODLL", "wowbox64.dll");
-            }
+            // Diagnostic experiment: force the bundled WowBox64 backend so an inherited
+            // container/shortcut HODLL value cannot silently keep FEX selected.
+            envVars.put("HODLL", "wowbox64.dll");
             envVars.remove("HODLL64");
         }
 
