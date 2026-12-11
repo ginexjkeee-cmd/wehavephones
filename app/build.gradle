@@ -26,7 +26,7 @@ android {
     buildTypes {
         debug {
             // A separate app (com.wehavephones.dev, "WeHavePhones Dev") that installs next to a release build.
-            applicationIdSuffix '.dev'
+            applicationIdSuffix '.diag'
             versionNameSuffix '-dev'
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
