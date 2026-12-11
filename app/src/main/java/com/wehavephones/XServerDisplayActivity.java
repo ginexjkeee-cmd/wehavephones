@@ -709,7 +709,7 @@ import java.util.concurrent.Executors;
         // Build WINEDEBUG string now, but apply it after merging per-container env vars so
         // Settings always wins (the request was "enable via Settings page", not per-container).
         String wineDebug = (wineInfo != null && wineInfo.isArm64EC())
-                ? "warn+seh,warn+unwind,warn+vulkan,+timestamp,+pid,+tid"
+                ? "+seh,+unwind,+loaddll,warn+vulkan,+timestamp,+pid,+tid"
                 : "-all";
         if (enableWineDebug) {
             StringBuilder sb = new StringBuilder();
